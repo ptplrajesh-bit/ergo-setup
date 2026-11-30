@@ -9,7 +9,7 @@
 set -euo pipefail
 TOKEN="${1:?Paste the token after bash -s}"
 REPO_URL="https://github.com/ptplrajesh-bit/ergo-platform"
-COUNT=2                      # two runners = the two test runs go side by side
+COUNT=1                      # server is a CX23 (2 CPU, 4 GB): one runner, the two test runs take turns
 BASE=/opt/ghrunner
 
 echo "== 1/5 packages"
@@ -51,4 +51,4 @@ sleep 5
 echo
 systemctl list-units --type=service --no-legend 'actions.runner.*' | awk '{print "   " $1 ": " $4}'
 echo
-echo "DONE. On GitHub (Settings -> Actions -> Runners) you should see ergo-gateway-1 and ergo-gateway-2 as Idle."
+echo "DONE. On GitHub (Settings -> Actions -> Runners) you should see ergo-gateway-1 as Idle."
