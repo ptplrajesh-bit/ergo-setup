@@ -22,7 +22,8 @@ id ghrunner >/dev/null 2>&1 || useradd -m -s /bin/bash ghrunner
 for d in /srv/ergo-data /etc/ergo; do [ -d "$d" ] && chmod o-rwx "$d" || true; done
 
 echo "== 3/5 download the GitHub runner"
-VER=$(curl -fsSL https://api.github.com/repos/actions/runner/releases/latest | grep -m1 '"tag_name"' | cut -d'"' -f4 | sed 's/^v//')
+VER=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/actions/runner/releases/latest | sed 's#.*/tag/v##')
+case "$VER" in [0-9]*.[0-9]*) echo "   runner version $VER";; *) echo "Could not find the runner version (got: $VER)"; exit 1;; esac
 ARCH=x64; [ "$(uname -m)" = "aarch64" ] && ARCH=arm64
 mkdir -p "$BASE"
 TARBALL="$BASE/actions-runner-linux-$ARCH-$VER.tar.gz"
